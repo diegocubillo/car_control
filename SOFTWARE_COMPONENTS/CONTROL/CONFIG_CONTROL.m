@@ -15,7 +15,7 @@ CONTROL.STATE.CONTROL_MODE = uint8(2);
 % FORWARD VELOCITY CONTROL TYPE
 % / 0. PID  / 1. STATE FEEDBACK CONTROL / 2, FIRST_ORDER DEAD BEAT 
 % / 3. SECOND-ORDER DEAD BEAT        
-CONTROL.STATE.FORWARD_VEL_CONTROL_TYPE = uint8(0);
+CONTROL.STATE.FORWARD_VEL_CONTROL_TYPE = uint8(1);
 %--------------------------------------------------------------
 % YAW RATE CONTROL TYPE
 % / 0. PID  / 1. STATE FEEDBACK CONTROL / 2, FIRST_ORDER DEAD BEAT 
@@ -69,7 +69,7 @@ CONTROL.STATE.FV_TARGET_TYPE = uint8(0);
 %--------------------------------------------------------------
 % YAW RATE REFERENCE TYPE
 % / 0. NONE / 1. PULSE / 2. SQUARE / 3. PRBS
-CONTROL.STATE.YR_TARGET_TYPE = uint8(0);
+CONTROL.STATE.YR_TARGET_TYPE = uint8(2);
 %--------------------------------------------------------------
 % YAW ANGLE REFERENCE TYPE
 % / 0. NONE / 1. PULSE / 2. SQUARE / 3. PRBS
@@ -105,8 +105,8 @@ CONTROL.PARAM.NAV_CENTER_POS = [0.08775 -0.006356];
 % / 0. LOCAL / 1. PC  / 2. RC JOYSTICK / 3. RC SWITCHES 
 % 4. LOCAL MISSION / 5. EXTERNAL MISSION
 CONTROL.STATE.MV_TARGET_SOURCE = uint8([0 0])';
-CONTROL.STATE.FV_TARGET_SOURCE = uint8(1);
-CONTROL.STATE.YR_TARGET_SOURCE = uint8(1);
+CONTROL.STATE.FV_TARGET_SOURCE = uint8(0);
+CONTROL.STATE.YR_TARGET_SOURCE = uint8(0);
 CONTROL.STATE.YA_TARGET_SOURCE = uint8(0);
 CONTROL.STATE.WD_TARGET_SOURCE = uint8(0);
 CONTROL.STATE.NAV_TARGET_SOURCE = uint8(0);
@@ -199,7 +199,7 @@ CONTROL.PARAM.MOTOR_DELAY_ERR = 0;
 %-------------------------------------------------------------
 % OBSERVER MODE
 % / 0. FILTERED MEASUREMENT / 1. EKF 
-CONTROL.STATE.OBSERVER_MODE = uint8(0);
+CONTROL.STATE.OBSERVER_MODE = uint8(1);
 %--------------------------------------------------------------
 % ROTATION MEASUREMENT MODE (only for filtered measurement)
 % / 0. IMU / 1. ENCODER
@@ -447,7 +447,7 @@ CONTROL.PARAM.FV_PI_STR_b = 1;
 % COMMUNICATIONS MODE
 % / 0. NOT ENABLED / 1. ENABLED / 2. BLACKBOX (local monitoring)
 % / 3. MATLAB
-CONTROL.STATE.COMM_MODE = uint8(0);
+CONTROL.STATE.COMM_MODE = uint8(3);
 %--------------------------------------------------------------
 % COMMUNICATION SAMPLING TIME
 CONTROL.PARAM.COMM_SAMPLING_TIME =  1*MODEL.PARAM.SAMPLING_TIME;
@@ -920,7 +920,7 @@ end
 % / 1. Control P          /  2. Control PI 
 % / 3. Control PD error   /  4. Control PD output
 % / 5. Control PID error  /  6. Control PID output
-YAW_RATE_PID.control_type = 6;
+YAW_RATE_PID.control_type = 2;
 if CONTROL.PARAM.PID_DESIGN_METHOD == 0 % Frequency response
     % Phase margin (deg)
     YAW_RATE_PID.phase_margin_deg = 85;
