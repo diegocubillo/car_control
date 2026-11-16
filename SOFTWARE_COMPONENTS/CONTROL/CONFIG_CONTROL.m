@@ -77,7 +77,7 @@ CONTROL.STATE.YA_TARGET_TYPE = uint8(0);
 %--------------------------------------------------------------
 % WALL DISTANCE REFERENCE TYPE
 % / 0. CONSTANT = 0.1 m / 1. PULSE / 2. SQUARE / 3. PRBS / 4. CURVE
-CONTROL.STATE.WD_TARGET_TYPE = uint8(0);
+CONTROL.STATE.WD_TARGET_TYPE = uint8(4);
 %--------------------------------------------------------------
 % FORWARD VELOCITY CONSTANT REFERENCE VALUE (0-4)
 CONTROL.PARAM.FV_TARGET_VALUE = uint8(2);
@@ -105,8 +105,8 @@ CONTROL.PARAM.NAV_CENTER_POS = [0.08775 -0.006356];
 % / 0. LOCAL / 1. PC  / 2. RC JOYSTICK / 3. RC SWITCHES 
 % 4. LOCAL MISSION / 5. EXTERNAL MISSION
 CONTROL.STATE.MV_TARGET_SOURCE = uint8([0 0])';
-CONTROL.STATE.FV_TARGET_SOURCE = uint8(0);
-CONTROL.STATE.YR_TARGET_SOURCE = uint8(0);
+CONTROL.STATE.FV_TARGET_SOURCE = uint8(1);
+CONTROL.STATE.YR_TARGET_SOURCE = uint8(1);
 CONTROL.STATE.YA_TARGET_SOURCE = uint8(0);
 CONTROL.STATE.WD_TARGET_SOURCE = uint8(0);
 CONTROL.STATE.NAV_TARGET_SOURCE = uint8(0);
@@ -447,7 +447,7 @@ CONTROL.PARAM.FV_PI_STR_b = 1;
 % COMMUNICATIONS MODE
 % / 0. NOT ENABLED / 1. ENABLED / 2. BLACKBOX (local monitoring)
 % / 3. MATLAB
-CONTROL.STATE.COMM_MODE = uint8(3);
+CONTROL.STATE.COMM_MODE = uint8(0);
 %--------------------------------------------------------------
 % COMMUNICATION SAMPLING TIME
 CONTROL.PARAM.COMM_SAMPLING_TIME =  1*MODEL.PARAM.SAMPLING_TIME;
@@ -920,7 +920,7 @@ end
 % / 1. Control P          /  2. Control PI 
 % / 3. Control PD error   /  4. Control PD output
 % / 5. Control PID error  /  6. Control PID output
-YAW_RATE_PID.control_type = 2;
+YAW_RATE_PID.control_type = 6;
 if CONTROL.PARAM.PID_DESIGN_METHOD == 0 % Frequency response
     % Phase margin (deg)
     YAW_RATE_PID.phase_margin_deg = 85;
@@ -936,7 +936,7 @@ if CONTROL.PARAM.PID_DESIGN_METHOD == 0 % Frequency response
     YAW_RATE_PID.f = 0.1;
 else % Time response
     % Damping factor
-    YAW_RATE_PID.damping_factor = 0.9;
+    YAW_RATE_PID.damping_factor = 0.7;
     % Design frequency (rad/s): k = w_d/w_d_P
     YAW_RATE_PID.k_wd_P = 0.8;
     % Reference weight
@@ -1059,7 +1059,7 @@ YAW_ANG_PID.gain_margin_dB = 0;
 % Design frequency (rad/s): k = w_d/w_d_P                                          
 YAW_ANG_PID.k_wd_P = 0.9;                                                                 
 % Reference weight                     
-YAW_ANG_PID.b = 1;
+YAW_ANG_PID.b = 1.2;
 % Lag phase of the integral action (deg)                     
 YAW_ANG_PID.lag_phase_deg = -10; 
 % Filtering factor of the derivative action

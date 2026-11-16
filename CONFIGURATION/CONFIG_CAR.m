@@ -8,7 +8,7 @@ CAR_IP = '192.168.2.123';
 % RUN_MODE DEFINITION
 % / 0. REAL-TIME SIMULATION / 1. FAST SIMULATION / 2. TEST VERIFICATION 
 % / 3. IMPLEMENTATION / 4. ALREADY DEPLOYED / 5. GAZEBO SIMULATION
-RUN_MODE = 4;
+RUN_MODE = 3;
 % TEST FOR MODEL IDENTIFICATION
 IDENT_TEST = false;
 % VEHICLE MODE
@@ -301,10 +301,10 @@ switch RUN_MODE
         rpi = raspberrypi(CAR_IP,'pi','LabControl');
         try
             rpi.stopModel(MODEL_SLX);
-            rpi.system('rm -rf \MATLAB_ws/R2023b/CAR_CONTROL*')
-            rpi.system('rm -rf \MATLAB_ws/R2023b/D')
-            rpi.system('rm -rf \MATLAB_ws/R2023b/C')
-            rpi.system('rm -rf \MATLAB_ws/R2023b/Users')
+            rpi.system('rm -rf \MATLAB_ws/R2024b/CAR_CONTROL*')
+            rpi.system('rm -rf \MATLAB_ws/R2024b/D')
+            rpi.system('rm -rf \MATLAB_ws/R2024b/C')
+            rpi.system('rm -rf \MATLAB_ws/R2024b/Users')
             aux = datestr(now,'mm dd yyyy HH:MM:SS');
             rpi.system(['sudo date -s "' aux(7:10) '-' aux(1:2) '-' aux(4:5) ' ' aux(12:end) '"'])
         catch
@@ -347,6 +347,16 @@ switch RUN_MODE
     %-------------------------------------
     case 4 % ALREADY DEPLOYED
     %-------------------------------------
+        % Time sync
+        clear rpi
+        rpi = raspberrypi(CAR_IP,'pi','LabControl');
+        try
+            aux = datestr(now,'mm dd yyyy HH:MM:SS');
+            rpi.system(['sudo date -s "' aux(7:10) '-' aux(1:2) '-' aux(4:5) ' ' aux(12:end) '"'])
+        catch
+            disp('CONNECTION / REMOVE FAILED')
+        end
+
         % SYSTEM STATUS
         CONTROL_INI.STATE.CURRENT_STATUS_SYS = uint8(0);
         CONTROL_INI.STATE.CURRENT_STATUS_PC = uint8(0);
@@ -379,10 +389,10 @@ switch RUN_MODE
         rpi = raspberrypi(CAR_IP,'pi','LabControl');
         try
             rpi.stopModel(MODEL_SLX);
-            rpi.system('rm -rf \MATLAB_ws/R2023b/CAR_CONTROL*')
-            rpi.system('rm -rf \MATLAB_ws/R2023b/D')
-            rpi.system('rm -rf \MATLAB_ws/R2023b/C')
-            rpi.system('rm -rf \MATLAB_ws/R2023b/Users')
+            rpi.system('rm -rf \MATLAB_ws/R2024b/CAR_CONTROL*')
+            rpi.system('rm -rf \MATLAB_ws/R2024b/D')
+            rpi.system('rm -rf \MATLAB_ws/R2024b/C')
+            rpi.system('rm -rf \MATLAB_ws/R2024b/Users')
             aux = datestr(now,'mm dd yyyy HH:MM:SS');
             rpi.system(['sudo date -s "' aux(7:10) '-' aux(1:2) '-' aux(4:5) ' ' aux(12:end) '"'])
         catch
@@ -528,3 +538,26 @@ if (RUN_MODE==4) && CONTROL_INI.STATE.COMM_MODE==3
     SEND_CONTROL_BUS
     cd('../SIMULINK');
 end
+
+%% OVERWRITE CONTROL PARAMS
+% % CAR FWD_VEL PI
+CONTROL_INI.PARAM.FORWARD_VEL_PID.K = 11.86;
+CONTROL_INI.PARAM.FORWARD_VEL_PID.Ti = 0.1481;
+CONTROL_INI.PARAM.YAW_RATE_PID.K = 1.2688;
+CONTROL_INI.PARAM.YAW_RATE_PID.Ti = 0.1456;
+CONTROL_INI.PARAM.YAW_RATE_PID.b = 1.2;
+% CAR WF
+% CONTROL_INI.PARAM.FORWARD_VEL_PID.K = 11.86;
+% CONTROL_INI.PARAM.FORWARD_VEL_PID.Ti = 0.1481;
+% CONTROL_INI.PARAM.WFL_SFC.K=[0 0 0;1.3532 3.1704 -43.806;0 0 0;0 0 0];
+% % SBV FWD_VEL
+% CONTROL_INI.PARAM.FORWARD_VEL_SFC.K = [-22.769 4.7726 39.644];
+% CONTROL_INI.PARAM.FORWARD_VEL_SFC.Ki = 3.0552;
+% CONTROL_INI.PARAM.YAW_RATE_PID.K = 0.8922;
+% CONTROL_INI.PARAM.YAW_RATE_PID.Ti = 0.046723;
+% CONTROL_INI.PARAM.YAW_RATE_PID.b = 1.2;
+% % SBV WF
+% CONTROL_INI.PARAM.FORWARD_VEL_SFC.K = [-22.769 4.7726 39.644];
+% CONTROL_INI.PARAM.FORWARD_VEL_SFC.Ki = 3.0552;
+% CONTROL_INI.PARAM.WFL_SFC.K = [0 0 0;0.38807 7.4365 -43.566;0 0 0;0 0 0];
+
