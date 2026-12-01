@@ -1,4 +1,12 @@
-function MODEL = CONFIG_MODEL(SAMPLING_TIME,VEHICLE_MODE)
+function MODEL = CONFIG_MODEL(SAMPLING_TIME,VEHICLE_MODE,DESIGN_MODEL)
+% DESIGN_MODEL (optional, default false):
+%   false -> identified plant parameters (GA of the major revision, seed 3)
+%   true  -> parameters the controllers were designed with. CONFIG_CAR designs the
+%            controller with them so that Simulink, HIL and the real robot run the
+%            same controller, and then uses the identified ones for the plant.
+if nargin < 3
+    DESIGN_MODEL = false;
+end
 %--------------------------------------------------------------
 %% EMG30 MOTOR SPECIFICATION
 %--------------------------------------------------------------
@@ -50,18 +58,18 @@ MODEL.PARAM.BATTERY_VOLT = 12;
 % Rotor resistance (ohm)
 MODEL.PARAM.MOTOR_RESISTANCE = 7.101;
 % Motor back-emf constant (V.s/rad)
-MODEL.PARAM.MOTOR_BEMF_CONSTANT = 0.539111; % 19: 0.546182;
+MODEL.PARAM.MOTOR_BEMF_CONSTANT = 0.598847420656582; % GA rev seed 3 (motor_emf_constant). Before: 0.539111
 % Torque constant (N.m/A)
-MODEL.PARAM.MOTOR_TORQUE_CONSTANT = 0.539111; % 19: 0.546182;
+MODEL.PARAM.MOTOR_TORQUE_CONSTANT = 0.598847420656582; % GA rev seed 3 (Kt = Ke). Before: 0.539111
 % Motor inertia (kg.m^2)
-MODEL.PARAM.MOTOR_INERTIA = 0.000319592; % 19: 0.00147497;
+MODEL.PARAM.MOTOR_INERTIA = 0.00037725932242828444; % GA rev seed 3 (wheel_iyy). Before: 0.000319592
 % Viscous friction constant (N.m.s/rad)
-MODEL.PARAM.MOTOR_VISCOUS_FRICTION_COEFF = 0.000931;
+MODEL.PARAM.MOTOR_VISCOUS_FRICTION_COEFF = 0.0009681334775276305; % GA rev seed 3 (wheel_damping). Before: 0.000931
 % Static friction torque (N.m)
-MODEL.PARAM.MOTOR_STATIC_TORQUE = 0.0732413; % 19: 0.0737492;
+MODEL.PARAM.MOTOR_STATIC_TORQUE = 0.06531240139241848; % GA rev seed 3 (wheel_friction). Before: 0.0732413
 % Motor converter voltage drop (V)
 MODEL.PARAM.MOTOR_VOLT_DROP_COM = 0;
-MODEL.PARAM.MOTOR_VOLT_DROP_DIF = -0.0104855; % 19: -0.00720927;
+MODEL.PARAM.MOTOR_VOLT_DROP_DIF = 2*(-0.004562614459580208); % GA rev seed 3 (2 x half_differential_voltage_drop). Before: -0.0104855
 % Motor converter delay (s)
 MODEL.PARAM.MOTOR_DELAY = 0.05;
 % Motor gear ratio
@@ -83,7 +91,7 @@ MODEL.PARAM.BODY_INERTIA_X = 0.00983486;
 % Body inertia in Y axis (kg.m^2)
 MODEL.PARAM.BODY_INERTIA_Y = 0.0117646;
 % Body inertia in Z axis (kg.m^2)
-MODEL.PARAM.BODY_INERTIA_Z = 0.0487598; % 19: 0.0212602;
+MODEL.PARAM.BODY_INERTIA_Z = 0.019497793644597996; % GA rev seed 3 (body_izz, fixed in the GA). Before: 0.0487598
 % Body viscous friction coefficient in X axis (N.m.s/rad)
 MODEL.PARAM.BODY_VISCOUS_FRICTION_COEFF_X = 0.17572;
 % Body viscous friction coefficient in Z axis (N.m.s/rad)
@@ -94,6 +102,22 @@ MODEL.PARAM.BODY_DISTANCE = 0.065;
 MODEL.PARAM.WHEEL_GEAR_RATIO = 1;
 % Pitch offset (rad)
 MODEL.PARAM.IMU_PITCH_OFFSET = 0;
+
+%--------------------------------------------------------------
+% CONTROLLER DESIGN MODEL
+%--------------------------------------------------------------
+% Values before the major revision. Do not change them: every controller
+% (PID/SFC gains, encoder estimators, operating points, wall follower) is
+% computed from them, also in the HIL and in the real robot.
+if DESIGN_MODEL
+    MODEL.PARAM.MOTOR_BEMF_CONSTANT = 0.539111;
+    MODEL.PARAM.MOTOR_TORQUE_CONSTANT = 0.539111;
+    MODEL.PARAM.MOTOR_INERTIA = 0.000319592;
+    MODEL.PARAM.MOTOR_VISCOUS_FRICTION_COEFF = 0.000931;
+    MODEL.PARAM.MOTOR_STATIC_TORQUE = 0.0732413;
+    MODEL.PARAM.MOTOR_VOLT_DROP_DIF = -0.0104855;
+    MODEL.PARAM.BODY_INERTIA_Z = 0.0487598;
+end
 
 %--------------------------------------------------------------------------
 %% TRANSFER FUNCTION COMPUTATION

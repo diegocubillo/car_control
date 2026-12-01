@@ -30,7 +30,9 @@ warning ('off','all');
 % MODEL
 %--------------------------------------------------------------
 cd ../SOFTWARE_COMPONENTS/MODEL
-MODEL_INI = CONFIG_MODEL(SAMPLING_TIME,VEHICLE_MODE);
+% Controller design model (see CONFIG_MODEL). The plant parameters are set
+% after the controller design, in PLANT PARAMETERS.
+MODEL_INI = CONFIG_MODEL(SAMPLING_TIME,VEHICLE_MODE,true);
 cd ../../CONFIGURATION
 %--------------------------------------------------------------
 % SENSORS AND ACTUATORS
@@ -90,6 +92,20 @@ cd ../../CONFIGURATION
 cd ../SOFTWARE_COMPONENTS/COMMUNICATION
 [MSG_LIST,MSG_INI] = CONFIG_MSG(CONTROL_INI);
 cd ../../CONFIGURATION
+%--------------------------------------------------------------
+% PLANT PARAMETERS
+%--------------------------------------------------------------
+% Identified parameters for the Simulink plant. The controller above keeps
+% the design model, so it is the same as in the HIL and the real robot.
+cd ../SOFTWARE_COMPONENTS/MODEL
+MODEL_PLANT = CONFIG_MODEL(SAMPLING_TIME,VEHICLE_MODE,false);
+cd ../../CONFIGURATION
+for f = {'MOTOR_BEMF_CONSTANT','MOTOR_TORQUE_CONSTANT','MOTOR_INERTIA',...
+         'MOTOR_VISCOUS_FRICTION_COEFF','MOTOR_STATIC_TORQUE',...
+         'MOTOR_VOLT_DROP_DIF','BODY_INERTIA_Z'}
+    MODEL_INI.PARAM.(f{1}) = MODEL_PLANT.PARAM.(f{1});
+end
+clear MODEL_PLANT f
 %--------------------------------------------------------------
 % BUS DEFINITIONS
 %--------------------------------------------------------------
