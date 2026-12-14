@@ -65,11 +65,11 @@ CONTROL.PARAM.NAV_MV_MIN = [   0 -50*pi/180]';
 %--------------------------------------------------------------
 % FORWARD VELOCITY REFERENCE TYPE
 % / 0. CONSTANT / 1. PULSE / 2. SQUARE / 3. PRBS / 4. RAMP
-CONTROL.STATE.FV_TARGET_TYPE = uint8(0);
+CONTROL.STATE.FV_TARGET_TYPE = uint8(2);
 %--------------------------------------------------------------
 % YAW RATE REFERENCE TYPE
 % / 0. NONE / 1. PULSE / 2. SQUARE / 3. PRBS
-CONTROL.STATE.YR_TARGET_TYPE = uint8(2);
+CONTROL.STATE.YR_TARGET_TYPE = uint8(0);
 %--------------------------------------------------------------
 % YAW ANGLE REFERENCE TYPE
 % / 0. NONE / 1. PULSE / 2. SQUARE / 3. PRBS
@@ -77,7 +77,7 @@ CONTROL.STATE.YA_TARGET_TYPE = uint8(0);
 %--------------------------------------------------------------
 % WALL DISTANCE REFERENCE TYPE
 % / 0. CONSTANT = 0.1 m / 1. PULSE / 2. SQUARE / 3. PRBS / 4. CURVE
-CONTROL.STATE.WD_TARGET_TYPE = uint8(4);
+CONTROL.STATE.WD_TARGET_TYPE = uint8(0);
 %--------------------------------------------------------------
 % FORWARD VELOCITY CONSTANT REFERENCE VALUE (0-4)
 CONTROL.PARAM.FV_TARGET_VALUE = uint8(2);
@@ -89,7 +89,7 @@ CONTROL.PARAM.PA_INITIAL_VALUE = 5*pi/180;
 %--------------------------------------------------------------
 % MOTOR VOLTAGE REFERENCE TYPE
 % / 0. CONSTANT / 1. PULSE / 2. SQUARE / 3. PRBS
-CONTROL.STATE.MV_TARGET_TYPE = uint8([2 0])';
+CONTROL.STATE.MV_TARGET_TYPE = uint8([0 2])';
 %--------------------------------------------------------------
 % NAVIGATION REFERENCE TYPE
 % / 0. CONSTANT / 1. SQUARE / 2. SINUSOIDAL
@@ -936,7 +936,7 @@ if CONTROL.PARAM.PID_DESIGN_METHOD == 0 % Frequency response
     YAW_RATE_PID.f = 0.1;
 else % Time response
     % Damping factor
-    YAW_RATE_PID.damping_factor = 0.7;
+    YAW_RATE_PID.damping_factor = 0.9;
     % Design frequency (rad/s): k = w_d/w_d_P
     YAW_RATE_PID.k_wd_P = 0.8;
     % Reference weight
@@ -1649,7 +1649,7 @@ if CONTROL.STATE.OBSERVER_MODE == 1 % EKF
     VEL_SFC.forward_vel_matQ = [0 0 0 1];
     VEL_SFC.yaw_rate_matQ = [0.1 1];
     % LQR MV weighting matrix
-    VEL_SFC.forward_vel_matR = 0.1; % Original 0.1 Lower limit 0.0004
+    VEL_SFC.forward_vel_matR = 0.035; % Original 0.1 Lower limit 0.0004
     VEL_SFC.yaw_rate_matR = 0.1;
 else % Complementary filter
     % Damping factor

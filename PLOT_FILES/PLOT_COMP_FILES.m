@@ -2,13 +2,44 @@
 % DEFINE FILES (same reference)
 %--------------------------------------------------------------
 FILES = {
-     'ensayo_PD_07_15_OUT_coche_20'
-     'ensayo_PI_07_09_10_coche_20'
+    'diff_drive_FvYr_2'
+    % 'ensayo_FvYr_simulink_2026'
+    % 'ensayo_FvYr_simulink_nofriccion_2026'
+    % 'ensayo_FvYr_gz_GA13_2026'
+    % 'ensayo_FvYr_PI_12'
+    % 'ensayo_FvYr_simulink_giro_2026'
+    % 'ensayo_FvYr_simulink_giro_nofriccion_2026'
+    % 'ensayo_FvYr_gz_giro_GA13_2026'
+    % 'ensayo_FvYr_PI_12_2_2_giro'
+    % 'ensayo_WF_simulink_sqr_nofriccion_2026'
+    % 'ensayo_WF_gz_sqr_GA13_2026'
+    % 'ensayo_WF_gz_sqr_GA13_offset_2026'
+    % 'ensayo_WF_PI_12_2_2_sqr'
+    % 'ensayo_WF_simulink_pista_nofriccion_2026'
+    % 'ensayo_WF_gz_pista_GA13_offset_2026'
+    % 'ensayo_WF_12_2_2_pista_2026'
+    % 'ensayo_WF_12_2_2_pista_2026_limpio'
+    % 'ensayo_segway_FvYr_gz_GA13_2026_filtrado'
+    % 'ensayo_segway_FvYr_12_2_2_2026_filtrado'
+    % 'ensayo_segway_FvYr_gz_giro_GA13_2026_filtrado'
+    % 'ensayo_segway_FvYr_12_2_2_giro_2026_filtrado'
+    % 'ensayo_segway_WF_gz_sqr_GA13_offset_2026_filtrado'
+    % 'ensayo_segway_WF_12_2_2_sqr_2026_filtrado'
+    % 'ensayo_segway_WF_gz_pista_GA13_offset_2026_filtrado'
+    % 'ensayo_segway_WF_12_2_2_pista_2026_filtrado'
     };
 
 PLOT_LEGEND = {
-    'CONTROL PD'
-    'CONTROL PI'
+    'diff drive'
+    % 'Simulink'
+    % 'Simulink sin friccion'
+    % 'Gazebo'
+    % 'Gazebo offset'
+    % 'Real'
+    % 'Real limpio'
+    % 'Gazebo'
+    % 'Gazebo x10 friction'
+    % 'Gazebo 0.0314'
     };
 %--------------------------------------------------------------
 % REFERENCE TYPE
@@ -22,16 +53,32 @@ REF_TYPE = 1;
 
 % Signals and values to be plotted (one subplot for each one)
 signals = [
+    % 4 2
+    % 6 1
+    % 3 2
     1 2
     2 2
-    3 2
-    4 2
-    5 1
-    5 2
-    6 1
-    6 2
-    11 1
-    12 2
+    % 6 2
+    % 1 2
+    % 6 1
+    % 3 2
+    % 4 2
+    % 5 1
+    % 5 2
+%     7 1
+%     7 2
+%     7 3
+%     7 4
+%     8 1
+%     8 2
+%     8 3
+%     8 4
+    % 9 1
+    % 9 2
+%     10 1 
+%     10 2
+    % 11 1
+    % 12 2
     ];
 
 %--------------------------------------------------------------
@@ -50,6 +97,8 @@ signals = [
 % 5.3 - BATTERY VOLT (V)
 % 6.1 - COM MOTOR VOLT (V)
 % 6.2 - DIF MOTOR VOLT (V)
+% 6.3 - REAL COM MOTOR VOLTAGE (V)
+% 6.4 - REAL DIF MOTOR VOLTAGE (V)
 % 7.1 - POSITION X REF (m)
 % 7.2 - POSITION Y REF (m)
 % 7.3 - POSITION X CONTROL (m)
@@ -78,7 +127,7 @@ FIG_YLABEL = { ...
 {'LEFT MOTOR RATE (rad/s)','RIGHT MOTOR RATE (rad/s)'}
 {'COM MOTOR RATE (rad/s)','DIF MOTOR RATE (rad/s)'}
 {'PITCH RATE (rad/s)'}
-{'','PITCH ANGLE (rad)'}
+{'','PITCH ANGLE (deg)'}
 };
 
 %--------------------------------------------------------------
@@ -92,6 +141,28 @@ for nn = 1:Nf
     eval(command)
 end
 clear SCOPE_DATA
+
+%--------------------------------------------------------------
+%% ADD A DELAY TO A TIME SIGNAL
+%--------------------------------------------------------------
+% % index of the delayed signal
+% index_delay = 2;
+% samples_delay = 150;
+% command = ['SCOPE_DATA_' num2str(index_delay) '.time = SCOPE_DATA_' num2str(index_delay) '.time(' num2str(samples_delay) '+1:end);'];
+% eval(command)
+% for i = 1:12
+%     command = ['SCOPE_DATA_' num2str(index_delay) '.signals(' num2str(i) ').values = SCOPE_DATA_' num2str(index_delay) '.signals(' num2str(i) ').values(' num2str(samples_delay) '+1:end,:);'];
+%     eval(command)
+% end
+% 
+% index_delay = 1;
+% samples_delay = 2350;
+% command = ['SCOPE_DATA_' num2str(index_delay) '.time = SCOPE_DATA_' num2str(index_delay) '.time(' num2str(samples_delay) '+1:end);'];
+% eval(command)
+% for i = 1:12
+%     command = ['SCOPE_DATA_' num2str(index_delay) '.signals(' num2str(i) ').values = SCOPE_DATA_' num2str(index_delay) '.signals(' num2str(i) ').values(' num2str(samples_delay) '+1:end,:);'];
+%     eval(command)
+% end
 
 %--------------------------------------------------------------
 %% FIND TIME SYNC FOR THE REFERENCE
@@ -186,9 +257,9 @@ else
     sp2 = 3;
 end
 figure('units','normalized','outerposition',[0 0 1 1])
-sizeTitle = 8;
-sizeLabel = 8;
-sizeAxis = 8;
+sizeTitle = 10;
+sizeLabel = 10;
+sizeAxis = 10;
 axis_sp = zeros(N,1);
 for ii = 1:Nfig
     signal_sel = signals(ii,1);

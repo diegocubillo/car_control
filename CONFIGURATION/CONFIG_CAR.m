@@ -3,7 +3,7 @@
 %--------------------------------------------------------------
 % IP for SSH and TCP/IP communications
 % CAR_IP = '127.0.0.1';
-CAR_IP = '192.168.2.123';
+CAR_IP = '192.168.0.17';
 % CAR_IP = '10.42.0.19';
 % RUN_MODE DEFINITION
 % / 0. REAL-TIME SIMULATION / 1. FAST SIMULATION / 2. TEST VERIFICATION 
@@ -562,10 +562,14 @@ if VEHICLE_MODE == 0
     CONTROL_INI.PARAM.YAW_RATE_PID.Ti = 0.1456;
     CONTROL_INI.PARAM.YAW_RATE_PID.b = 1.2;
 else
-    % SBV FWD_VEL SFC
-    CONTROL_INI.PARAM.FORWARD_VEL_SFC.K = [-22.769 4.7726 39.644];
-    CONTROL_INI.PARAM.FORWARD_VEL_SFC.Ki = 3.0552;
-    % SBV YAW RATE PI
+    % SBV FWD_VEL SFC "nm2" (14/12/2026): gains from the university demonstrator
+    % robot, Q and R unknown. Used for the real tests *_nm2_* (3.1, 3.2, 4.1, 4.2).
+    % GA training / *_nm_* tests (rev_nm, LQR Q = [0 0 0 10], R = 0.1):
+    % K = [-25.606 3.9443 29.283], Ki = 9.6955.
+    % Paper values: K = [-22.769 4.7726 39.644], Ki = 3.0552.
+    CONTROL_INI.PARAM.FORWARD_VEL_SFC.K = [-24.946501779607019, 5.7358493036943123, 36.306794339627395];
+    CONTROL_INI.PARAM.FORWARD_VEL_SFC.Ki = 5.5;
+    % SBV YAW RATE PI (paper = design with damping 0.9, k_wd_P 0.8)
     CONTROL_INI.PARAM.YAW_RATE_PID.K = 0.8922;
     CONTROL_INI.PARAM.YAW_RATE_PID.Ti = 0.046723;
     CONTROL_INI.PARAM.YAW_RATE_PID.b = 1.2;

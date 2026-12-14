@@ -4,6 +4,7 @@ TEST_HARDWARE/
 DOCUMENTS/
 NatNetSDK/
 GUI/
+PLOT_FILES/*.mat
 .vscode/
 *.asv
 *src/

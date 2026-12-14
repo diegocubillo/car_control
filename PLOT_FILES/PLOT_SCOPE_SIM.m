@@ -2,12 +2,12 @@
 % FLAG FOR SAVING FILE .mat
 %--------------------------------------------------------------
 SAVE_DATA_FLAG = false;
-FILE_NAME = 'ControlP_MAM';
+FILE_NAME = 'ensayo_FvYr_PI_3_3_giro_simulink_s3_2026.mat';
 COMMENT = '';
 %--------------------------------------------------------------
 % FLAG FOR SELECTING TIME INTERVAL
 %--------------------------------------------------------------
-SELECT_TIME_FLAG = false;
+SELECT_TIME_FLAG = true;
 
 %--------------------------------------------------------------
 %% SCOPE DATA DEFINITION
