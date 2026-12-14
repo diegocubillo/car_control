@@ -1645,11 +1645,17 @@ if CONTROL.STATE.OBSERVER_MODE == 1 % EKF
     VEL_SFC.p3_factor = 0.11;
     % Fourth pole module / closed-loop wn (only forward velocity)
     VEL_SFC.p4_factor = 10;
+    % SBV GA training (chain rev_nm) and real tests *_nm_*:
+    % forward_vel_matQ = [0 0 0 10], forward_vel_matR = 0.1
+    % -> K = [-25.606 3.9443 29.283], Ki = 9.6955
+    % Real tests *_nm2_* (14/12/2026): Q and R below are the inverse LQR of
+    % the demonstrator-robot SFC on this design model (exact match):
+    % -> K = [-24.947 5.7358 36.307], Ki = 5.5
     % LQR state weighting matrix
-    VEL_SFC.forward_vel_matQ = [0 0 0 1];
+    VEL_SFC.forward_vel_matQ = [41.743 16.889 238.88 40.16];
     VEL_SFC.yaw_rate_matQ = [0.1 1];
     % LQR MV weighting matrix
-    VEL_SFC.forward_vel_matR = 0.035; % Original 0.1 Lower limit 0.0004
+    VEL_SFC.forward_vel_matR = 1; % Original 0.1 Lower limit 0.0004
     VEL_SFC.yaw_rate_matR = 0.1;
 else % Complementary filter
     % Damping factor
